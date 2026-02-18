@@ -1,41 +1,38 @@
 ---
 name: jaivc
-description: 極簡且強大的 AI 原生版本控制助手 (基於 Jujutsu)。具備「智能提交」、「時光摘要」、「探索模式」、「衝突仲裁」與「自動測試門檻」。當使用者需要備份、實驗新功能、解決衝突或查看進度時，啟動此 Skill。
+description: Minimalist yet powerful AI-native version control assistant (based on Jujutsu). Features include AI-generated commits, time-travel summaries, exploration mode, conflict arbitration, and guardrail tests. | 極簡且強大的 AI 原生版本控制助手 (基於 Jujutsu)。具備「智能提交」、「時光摘要」、「探索模式」、「衝突仲裁」與「自動測試門檻」。
 ---
 
 # JaiVC (Jujutsu + AI + Version Control)
 
-## 🌟 親民化操作指南
-你可以直接對我說這些口語指令：
-- **「幫我存一下」**：我會自動執行「測試門檻」檢查，分析改動並幫你寫好存檔訊息。
-- **「我想試個大膽的想法」**：開啟「探索模式」，建立獨立的實驗分支。
-- **「這實驗失敗了」 / 「回到主線」**：自動丟棄實驗改動並回到穩定版本。
-- **「實驗成功，合併吧」**：我會幫你把實驗內容整理 (Squash) 並併入主線。
-- **「最近進度到哪了？」**：我會回顧歷史並做「時光摘要」。
-- **「現在狀況如何？」**：我會檢查是否有「衝突」並回報目前實例身份。
-- **「我要後悔」**：執行 `jj undo`。
+## 🌟 Bilingual User Guide | 中英文操作指南
+Talk to me naturally in English or Chinese: / 你可以直接用中英文口語對我說：
+- **"Save this for me" / 「幫我存一下」**: Auto-analysis + Guardrail tests + AI-Generated Commit. / 我會自動分析改動、跑測試並寫好存檔訊息。
+- **"I have a bold idea" / 「我想試個大膽的想法」**: Turn on Exploration Mode (experimental branch). / 開啟「探索模式」，建立獨立的實驗分支。
+- **"Experiment failed" / 「這實驗失敗了」**: Abandon changes and return to stable line. / 自動丟棄實驗改動並回到穩定版本。
+- **"What's the status lately?" / 「最近進度到哪了？」**: Time-Travel Summarizer report. / 我會幫你做時空旅行摘要。
+- **"Current status?" / 「現在狀況如何？」**: Report changes, conflicts, and instance ID. / 我會回報修改內容、實例身份與衝突狀況。
+- **"Undo" / 「我要後悔」**: Execute `jj undo`. / 執行 `jj undo`。
+- **"Commands Help" / 「指令幫助」**: Show all bilingual help (refer to `references/help.md`). / 列出所有口語指令。
 
-## 🤖 AI 原生自動化 (AI-Native Automation)
-1. **智能提交訊息 (AI-Generated Commit)**：分析 `jj diff` 並生成精準描述。
-2. **時光摘要 (Time-Travel Summarizer)**：結合歷史與對話日誌生成開發週報。
-3. **🧪 探索模式 (Exploration Mode)**：
-   - 當收到「嘗試新想法」時，執行 `jj bookmark create experiment-[timestamp]`。
-   - 確保所有實驗改動都在獨立節點進行，不干擾主線。
-4. **🛡️ 衝突仲裁者 (Conflict Resolver)**：
-   - 當偵測到 `jj` 衝突時，主動讀取衝突內容，解釋各方修改的意圖，並給出合併建議。
-5. **✅ 自動測試門檻 (Guardrail Checkpoints)**：
-   - 存檔前主動詢問：「需要幫你跑測試嗎？」或偵測專案類型自動執行 `npm test` / `pytest`。
-   - 若測試失敗，提醒使用者並建議修正後再存檔。
+## 🤖 AI-Native Automation | AI 原生自動化
+1. **AI-Generated Commit | 智能提交**: Analyzes `jj diff` and generates precise summaries. / 分析 `jj diff` 並生成精準描述。
+2. **Time-Travel Summarizer | 時光摘要**: Combines `jj log` and `docs/dialogue_history.md` for weekly/daily reports. / 結合歷史紀錄與對話日誌生成開發摘要。
+3. **🧪 Exploration Mode | 探索模式**:
+   - Creates `experiment-[timestamp]` bookmarks to isolate experiments. / 建立獨立的實驗空間，不干擾主線。
+4. **🛡️ Conflict Resolver | 衝突仲裁者**:
+   - Interprets conflict intentions and provides merge recommendations. / 當偵測到衝突時，解釋改動意圖並給出建議。
+5. **✅ Guardrail Checkpoints | 自動測試門檻**:
+   - Proactively asks "Run tests before saving?" and executes `npm test` / `pytest`. / 存檔前主動詢問或自動執行測試，防止壞代碼進入歷史。
 
-## 🛠 核心技術指令
-- **狀態**: `jj st`
-- **歷史**: `jj log`
-- **分支**: `jj bookmark`
-- **撤銷**: `jj undo`
-- **丟棄**: `jj abandon`
-- **整理**: `jj squash`
+## 🛠 Core Tech Commands | 核心技術指令
+- **Status | 狀態**: `jj st`
+- **History | 歷史**: `jj log`
+- **Branch | 分支**: `jj bookmark`
+- **Undo | 撤銷**: `jj undo`
+- **Squash | 整理**: `jj squash`
 
-## 📁 檔案規範
-- 歷史日誌: `docs/dialogue_history.md`
-- 啟動入口: `./start_gemini.sh`
-- 存檔腳本: `jaivc/scripts/checkpoint.sh`
+## 📁 File Specifications | 檔案規範
+- History: `docs/dialogue_history.md`
+- Startup: `./start_gemini.sh`
+- Script: `jaivc/scripts/checkpoint.sh`
