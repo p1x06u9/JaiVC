@@ -1,30 +1,36 @@
 #!/bin/bash
-# checkpoint.sh - Save a summary and create a jj checkpoint
+# jaivc/scripts/checkpoint.sh - 智能存檔腳本
 
 MESSAGE=$1
 SUMMARY=$2
 INSTANCE_ID=$3
 
+# 如果沒有傳入訊息，嘗試從環境變數讀取 AI 生成的描述
+if [ -z "$MESSAGE" ] && [ ! -z "$AI_GENERATED_DESC" ]; then
+    MESSAGE="$AI_GENERATED_DESC"
+fi
+
 if [ -z "$MESSAGE" ]; then
-    echo "Usage: $0 \"commit message\" \"[optional summary content]\" \"[optional instance id]\""
+    echo "錯誤：請提供存檔訊息，或讓 AI 生成描述。"
+    echo "用法: $0 \"訊息內容\" \"[對話摘要]\" \"[實例ID]\""
     exit 1
 fi
 
-# Add prefix if instance id exists
+# 自動加入實例前綴
 if [ ! -z "$INSTANCE_ID" ]; then
     MESSAGE="[$INSTANCE_ID] $MESSAGE"
 fi
 
-# Create docs directory if it doesn't exist
+# 確保 docs 目錄存在
 mkdir -p docs
 
-# Append summary to dialogue history if provided
+# 紀錄對話歷史
 if [ ! -z "$SUMMARY" ]; then
-    echo -e "\n## $(date)\n$SUMMARY" >> docs/dialogue_history.md
+    echo -e "\n## $(date) - $INSTANCE_ID\n$SUMMARY" >> docs/dialogue_history.md
 fi
 
-# Use jj to describe and create a new change
+# 執行 jj 存檔與開新節點
 jj desc -m "$MESSAGE"
 jj new -m "Next task"
 
-echo "Checkpoint created: $MESSAGE"
+echo "✅ JaiVC 存檔成功: $MESSAGE"
