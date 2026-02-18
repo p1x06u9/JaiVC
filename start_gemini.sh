@@ -13,12 +13,12 @@ echo "🚀 正在為 [$INSTANCE_NAME] 準備環境..."
 # 1. 確保 jj 已經初始化 (如果還沒的話)
 if [ ! -d ".jj" ]; then
     echo "初始化版本控制系統..."
-    jj git init 2>/dev/null
+    jj --no-pager git init 2>/dev/null
 fi
 
 # 2. 為這個實例建立獨立的工作分支 (Bookmark)
-jj bookmark create "chat-$INSTANCE_NAME" 2>/dev/null
-jj bookmark set "chat-$INSTANCE_NAME" -r @ 2>/dev/null
+jj --no-pager bookmark create "chat-$INSTANCE_NAME" 2>/dev/null
+jj --no-pager bookmark set "chat-$INSTANCE_NAME" -r @ 2>/dev/null
 
 echo "------------------------------------------------"
 echo "✅ 準備就緒！我是 [$INSTANCE_NAME]"

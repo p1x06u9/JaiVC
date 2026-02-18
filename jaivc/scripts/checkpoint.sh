@@ -30,7 +30,7 @@ if [ ! -z "$SUMMARY" ]; then
 fi
 
 # 執行 jj 存檔與開新節點
-jj desc -m "$MESSAGE"
-jj new -m "Next task"
+jj --no-pager desc -m "$MESSAGE"
+jj --no-pager new -m "Next task"
 
 echo "✅ JaiVC 存檔成功: $MESSAGE"
